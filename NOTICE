@@ -1,0 +1,29 @@
+NOTICE — Sites By Andrew Publisher Engine
+=========================================
+
+This software is a modified version of Postiz
+(https://github.com/gitroomhq/postiz-app), licensed under the GNU Affero
+General Public License v3.0 (AGPL-3.0). The original LICENSE file is
+unchanged and remains authoritative.
+
+Upstream: https://github.com/gitroomhq/postiz-app
+This fork: https://github.com/Kafie1985/publisher-engine
+Based on: Postiz tag v2.31.0
+
+Summary of modifications (Publisher branding)
+---------------------------------------------
+- Customer-facing channel-connect / OAuth consent / callback / page-picker
+  screens show the product name "Publisher" (configurable via
+  NEXT_PUBLIC_BRAND_NAME) instead of "Postiz".
+- Publisher logo, favicon, apple-touch icon, web manifest name, HTML title /
+  application-name / theme-color, and accent colors from
+  https://publisher.sitesbyandrewva.com are used on those screens (and on
+  shared chrome such as the wordmark where the same components are reused).
+- A "Source code" footer link to https://github.com/Kafie1985/publisher-engine
+  is shown on those customer-facing connect screens (AGPL compliance).
+- Internal package names, API routes, database schema, and most environment
+  variable names are intentionally unchanged.
+
+The AGPL-3.0 requires that corresponding source for network-accessible
+modified versions be offered to users. That offer is fulfilled by the
+Source code link above and by this public repository.

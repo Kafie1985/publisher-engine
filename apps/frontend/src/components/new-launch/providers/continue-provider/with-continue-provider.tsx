@@ -6,6 +6,7 @@ import clsx from 'clsx';
 import { Button } from '@gitroom/react/form/button';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import { useCustomProviderFunction } from '@gitroom/frontend/components/launches/helpers/use.custom.provider.function';
+import { useVariables } from '@gitroom/react/helpers/variable.context';
 
 const SWR_OPTIONS = {
   refreshWhenHidden: false,
@@ -22,7 +23,7 @@ export interface ContinueProviderProps {
   existingId: string[];
   initialData?: any[];
   isSaving?: boolean;
-  // Shows a "Back to Postiz" button in the empty state — used by the
+  // Shows a "Back to {brand}" button in the empty state — used by the
   // full-page OAuth landing flow, which has no dialog to close
   onBack?: () => void;
   // Lets several pages be picked when the provider supports it: up to maxNew
@@ -100,6 +101,8 @@ export function withContinueProvider<TItem, TSelection>(
     } = props;
     const call = useCustomProviderFunction();
     const t = useT();
+    const { brandName } = useVariables();
+    const brand = brandName || 'Publisher';
     const isMultiple = !!multiple && !!allowMultiple;
     const isNew = useCallback(
       (item: TItem) => !connectedIds?.includes(getItemId(item)),
@@ -196,8 +199,19 @@ export function withContinueProvider<TItem, TSelection>(
           ))}
           {!!onBack && (
             <div className="mt-[24px]">
-              <Button type="button" onClick={onBack}>
-                {t('back_to_postiz', 'Back to Postiz')}
+              <Button
+                type="button"
+                onClick={onBack}
+                className={
+                  onBack
+                    ? '!bg-[#e8a33d] hover:!bg-[#c9831f] !text-[#1d1d1b]'
+                    : undefined
+                }
+              >
+                {t('back_to_postiz', 'Back to {{brand}}', {
+                  brand,
+                  interpolation: { escapeValue: false },
+                })}
               </Button>
             </div>
           )}
@@ -296,12 +310,24 @@ export function withContinueProvider<TItem, TSelection>(
           })}
         </div>
         <div className="flex gap-[10px]">
-          <Button disabled={!selections.length || isSaving} loading={isSaving} onClick={handleSave}>
+          <Button
+            disabled={!selections.length || isSaving}
+            loading={isSaving}
+            onClick={handleSave}
+            className={
+              onBack
+                ? '!bg-[#e8a33d] hover:!bg-[#c9831f] !text-[#1d1d1b]'
+                : undefined
+            }
+          >
             {t('save', 'Save')}
           </Button>
           {!!onBack && hasDisabled && (
             <Button type="button" secondary={true} onClick={onBack}>
-              {t('back_to_postiz', 'Back to Postiz')}
+              {t('back_to_postiz', 'Back to {{brand}}', {
+                brand,
+                interpolation: { escapeValue: false },
+              })}
             </Button>
           )}
         </div>

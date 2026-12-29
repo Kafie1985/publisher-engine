@@ -12,6 +12,7 @@ import { newDayjs } from '@gitroom/frontend/components/layout/set.timezone';
 import { useVariables } from '@gitroom/react/helpers/variable.context';
 import { ToolTip } from '@gitroom/frontend/components/layout/top.tip';
 import { Row } from '@gitroom/frontend/components/launches/connect.link';
+import { ConnectSourceFooter } from '@gitroom/frontend/components/launches/connect.source.footer';
 import useSWR from 'swr';
 
 interface TwoStepState {
@@ -62,7 +63,8 @@ export const ContinueIntegration: FC<{
   const { push } = useRouter();
   const t = useT();
   const fetch = useFetch();
-  const { extensionId, backendUrl } = useVariables();
+  const { extensionId, backendUrl, brandName } = useVariables();
+  const brand = brandName || 'Publisher';
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [errorReturnURL, setErrorReturnURL] = useState<string | null>(null);
@@ -436,8 +438,8 @@ export const ContinueIntegration: FC<{
       <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden">
         {/* Background gradient decoration */}
         <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#612BD3] rounded-full blur-[120px]" />
-          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#FC69FF] rounded-full blur-[120px]" />
+          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#1f2a24] rounded-full blur-[120px]" />
+          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#e8a33d] rounded-full blur-[120px]" />
         </div>
 
         <div className="relative z-10 text-center">
@@ -464,6 +466,7 @@ export const ContinueIntegration: FC<{
                 `Your ${providerDisplayName} channel has been successfully connected. You can close this window now.`
               )}
           </div>
+          <ConnectSourceFooter />
         </div>
       </div>
     );
@@ -472,16 +475,17 @@ export const ContinueIntegration: FC<{
   // The platform sent back a browser that did not ask for the connection
   if (confirmState) {
     const values = {
+      brand,
       platform: confirmState.platform,
       workspace: confirmState.workspace,
       interpolation: { escapeValue: false },
     };
     return (
-      <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden">
+      <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden publisher-connect">
         {/* Background gradient decoration */}
         <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#612BD3] rounded-full blur-[120px]" />
-          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#FC69FF] rounded-full blur-[120px]" />
+          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#1f2a24] rounded-full blur-[120px]" />
+          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#e8a33d] rounded-full blur-[120px]" />
         </div>
 
         <div className="relative z-10 w-full max-w-[550px] mx-auto px-[20px]">
@@ -489,7 +493,7 @@ export const ContinueIntegration: FC<{
             <h1 className="text-[24px] leading-[32px] font-semibold text-center">
               {t(
                 'connect_confirm_title',
-                'Connect your {{platform}} to the Postiz workspace "{{workspace}}"?',
+                'Connect your {{platform}} to your {{brand}} account "{{workspace}}"?',
                 values
               )}
             </h1>
@@ -516,7 +520,7 @@ export const ContinueIntegration: FC<{
               >
                 {t(
                   'connect_confirm_workspace',
-                  'Whoever manages the workspace "{{workspace}}" will be able to schedule and publish posts from your {{platform}} account',
+                  'Whoever manages the account "{{workspace}}" will be able to schedule and publish posts from your {{platform}} account',
                   values
                 )}
               </Row>
@@ -528,7 +532,7 @@ export const ContinueIntegration: FC<{
                   setConfirmState(null);
                   connect(true);
                 }}
-                className="bg-[#612BD3] hover:bg-[#7B3FF2] text-white rounded-[8px] py-[12px] px-[16px] text-[14px] font-semibold transition-colors"
+                className="bg-[#e8a33d] hover:bg-[#c9831f] text-[#1d1d1b] rounded-[8px] py-[12px] px-[16px] text-[14px] font-semibold transition-colors"
               >
                 {t('connect_confirm_continue', 'Yes, connect my account')}
               </button>
@@ -540,6 +544,7 @@ export const ContinueIntegration: FC<{
               </div>
             </div>
           </div>
+          <ConnectSourceFooter />
         </div>
       </div>
     );
@@ -550,8 +555,8 @@ export const ContinueIntegration: FC<{
       <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden">
         {/* Background gradient decoration */}
         <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#612BD3] rounded-full blur-[120px]" />
-          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#FC69FF] rounded-full blur-[120px]" />
+          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#1f2a24] rounded-full blur-[120px]" />
+          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#e8a33d] rounded-full blur-[120px]" />
         </div>
 
         <div className="relative z-10 text-center">
@@ -583,6 +588,7 @@ export const ContinueIntegration: FC<{
           ) : (
             logged && <Redirect url="/launches" delay={3000} />
           )}
+          <ConnectSourceFooter />
         </div>
       </div>
     );
@@ -591,12 +597,12 @@ export const ContinueIntegration: FC<{
   // Show the two-step selection UI
   if (twoStepState && Provider) {
     return (
-      <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden">
+      <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden publisher-connect">
         <ToolTip />
         {/* Background gradient decoration */}
         <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#612BD3] rounded-full blur-[120px]" />
-          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#FC69FF] rounded-full blur-[120px]" />
+          <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#1f2a24] rounded-full blur-[120px]" />
+          <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#e8a33d] rounded-full blur-[120px]" />
         </div>
 
         {/* Content */}
@@ -670,6 +676,7 @@ export const ContinueIntegration: FC<{
               />
             </IntegrationContext.Provider>
           </div>
+          <ConnectSourceFooter />
         </div>
       </div>
     );
@@ -677,11 +684,11 @@ export const ContinueIntegration: FC<{
 
   // Loading state
   return (
-    <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden">
+    <div className="flex flex-1 items-center justify-center text-white relative overflow-hidden publisher-connect">
       {/* Background gradient decoration */}
       <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#612BD3] rounded-full blur-[120px]" />
-        <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#FC69FF] rounded-full blur-[120px]" />
+        <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-[#1f2a24] rounded-full blur-[120px]" />
+        <div className="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] bg-[#e8a33d] rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 text-center">
@@ -693,8 +700,9 @@ export const ContinueIntegration: FC<{
         </div>
         {/* Loading spinner */}
         <div className="mt-[32px] flex justify-center">
-          <div className="w-[48px] h-[48px] border-[3px] border-[#612BD3] border-t-transparent rounded-full animate-spin" />
+          <div className="w-[48px] h-[48px] border-[3px] border-[#e8a33d] border-t-transparent rounded-full animate-spin" />
         </div>
+        <ConnectSourceFooter />
       </div>
     </div>
   );

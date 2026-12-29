@@ -8,8 +8,9 @@ import { setCookie } from '@gitroom/frontend/components/layout/layout.context';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 export const LogoutComponent: FC<{ isShort?: boolean }> = ({ isShort }) => {
   const fetch = useFetch();
-  const { isGeneral, isSecured } = useVariables();
+  const { isGeneral, isSecured, brandName } = useVariables();
   const t = useT();
+  const brand = brandName || 'Publisher';
 
   const logout = useCallback(async () => {
     if (
@@ -39,7 +40,7 @@ export const LogoutComponent: FC<{ isShort?: boolean }> = ({ isShort }) => {
         ) : (
           <span className="text-red-400">
             {t('logout_from', 'Logout from')}
-            {isGeneral ? ' Postiz' : ' Gitroom'}
+            {isGeneral ? ` ${brand}` : ' Gitroom'}
           </span>
         )}
       </div>

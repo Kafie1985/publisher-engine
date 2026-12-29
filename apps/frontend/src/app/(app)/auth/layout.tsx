@@ -8,6 +8,7 @@ import { AttributionComponent } from '@gitroom/frontend/components/auth/attribut
 import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
 import { Toaster } from '@gitroom/react/toaster/toaster';
+import { getBrandName } from '@gitroom/helpers/utils/brand.name';
 const ReturnUrlComponent = loadDynamic(() => import('./return.url.component'));
 export default async function AuthLayout({
   children,
@@ -15,6 +16,7 @@ export default async function AuthLayout({
   children: ReactNode;
 }) {
   const t = await getT();
+  const brand = getBrandName();
 
   return (
     <MantineWrapper>
@@ -31,10 +33,10 @@ export default async function AuthLayout({
         </div>
         <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
           <div className="text-center">
-            Over <span className="text-[42px] text-[#FC69FF]">20,000+</span>{' '}
+            Over <span className="text-[42px] text-[#e8a33d]">20,000+</span>{' '}
             Entrepreneurs use
             <br />
-            Postiz To Grow Their Social Presence
+            {brand} To Grow Their Social Presence
           </div>
           <TestimonialComponent />
         </div>
