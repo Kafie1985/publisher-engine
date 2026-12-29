@@ -1,0 +1,21 @@
+{
+  "name": "Publisher",
+  "short_name": "Publisher",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/publisher.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#1f2a24",
+  "background_color": "#1f2a24",
+  "display": "standalone"
+}

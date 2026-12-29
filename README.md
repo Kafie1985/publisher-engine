@@ -187,6 +187,28 @@ The main difference is the infrastructure you need to own, approval from social 
 - Postiz never asks users to paste API keys into our hosted product.
 - Postiz users always authenticate directly with the social platform (e.g., X, Discord, etc.), ensuring platform compliance and data privacy.
 
+## Publisher fork notice
+
+This repository is a **modified version of [Postiz](https://github.com/gitroomhq/postiz-app)** (tag `v2.31.0`), maintained for [Sites By Andrew Publisher](https://publisher.sitesbyandrewva.com). See [NOTICE](NOTICE) for the full AGPL attribution and a summary of branding changes.
+
+**What changed (customer-facing):** connect / OAuth consent / callback / channel-picker screens, HTML `<title>` / meta / favicon / manifest, and shared wordmark use **Publisher** branding (override with `NEXT_PUBLIC_BRAND_NAME`). A **Source code** link points to this repo.
+
+**Unchanged:** AGPL-3.0 `LICENSE`, internal package/API/DB names, and most env var names.
+
+### Build / deploy (engine image)
+
+Upstream GHCR images are built from `Dockerfile.dev` (see `.github/workflows/build-containers.yml`). On a server with Docker:
+
+```bash
+git checkout publisher-v2.31.0
+docker build -f Dockerfile.dev \
+  --build-arg NEXT_PUBLIC_VERSION=v2.31.0-pub1 \
+  --build-arg NEXT_PUBLIC_BRAND_NAME=Publisher \
+  -t publisher-engine:v2.31.0-pub1 .
+```
+
+Set `NEXT_PUBLIC_BRAND_NAME=Publisher` (optional; already the default) in the runtime environment as well if you rely on server-rendered strings.
+
 ## License
 
 This repository's source code is available under the [AGPL-3.0 license](LICENSE).

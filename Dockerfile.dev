@@ -1,6 +1,8 @@
 FROM node:22.24.0-bookworm-slim
 ARG NEXT_PUBLIC_VERSION
 ENV NEXT_PUBLIC_VERSION=$NEXT_PUBLIC_VERSION
+ARG NEXT_PUBLIC_BRAND_NAME=Publisher
+ENV NEXT_PUBLIC_BRAND_NAME=$NEXT_PUBLIC_BRAND_NAME
 RUN apt-get update && apt-get install -y --no-install-recommends \
     g++ \
     make \

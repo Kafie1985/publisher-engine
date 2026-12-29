@@ -6,6 +6,8 @@ interface VariableContextInterface {
   billingEnabled: boolean;
   isChatBase: boolean;
   isGeneral: boolean;
+  /** User-visible product name (NEXT_PUBLIC_BRAND_NAME, default Publisher). */
+  brandName: string;
   genericOauth: boolean;
   oauthLogoUrl: string;
   oauthDisplayName: string;
@@ -44,6 +46,7 @@ const VariableContext = createContext({
   stripeClient: '',
   billingEnabled: false,
   isGeneral: true,
+  brandName: 'Publisher',
   genericOauth: false,
   isChatBase: false,
   oauthLogoUrl: '',

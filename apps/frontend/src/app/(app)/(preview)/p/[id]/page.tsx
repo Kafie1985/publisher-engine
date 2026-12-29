@@ -3,6 +3,7 @@ import { sanitizePostContent } from '@gitroom/helpers/utils/sanitize.post.conten
 export const dynamic = 'force-dynamic';
 import { Metadata } from 'next';
 import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
+import { getBrandName } from '@gitroom/helpers/utils/brand.name';
 import SafeImage from '@gitroom/react/helpers/safe.image';
 import { PlatformIcon } from '@gitroom/frontend/components/ui/platform.icon.component';
 import Link from 'next/link';
@@ -26,7 +27,7 @@ const linkDomain = (url: string) => {
   }
 };
 export const metadata: Metadata = {
-  title: `${isGeneralServerSide() ? 'Postiz' : 'Gitroom'} Preview`,
+  title: `${isGeneralServerSide() ? getBrandName() : 'Gitroom'} Preview`,
   description: '',
 };
 export default async function Auth(
