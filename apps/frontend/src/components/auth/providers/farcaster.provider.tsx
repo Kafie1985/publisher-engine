@@ -9,6 +9,7 @@ import { useModals } from '@gitroom/frontend/components/layout/new-modal';
 import { Button } from '@gitroom/react/form/button';
 import copy from 'copy-to-clipboard';
 import Loading from '@gitroom/frontend/components/layout/loading';
+import { useVariables } from '@gitroom/react/helpers/variable.context';
 export const FarcasterProvider = () => {
   const fetch = useFetch();
   const modal = useModals();
@@ -69,6 +70,7 @@ export const FarcasterApproval: FC<{
   const fetch = useFetch();
   const toaster = useToaster();
   const t = useT();
+  const { brandName } = useVariables();
   const activeSigner = useRef('');
   const [approvalUrl, setApprovalUrl] = useState('');
   const [qrCode, setQrCode] = useState('');
@@ -190,7 +192,11 @@ export const FarcasterApproval: FC<{
       <div className="max-w-[400px]">
         {t(
           'farcaster_scan_instructions',
-          'Scan the QR code with your phone, or copy the link and open it on your phone, then approve Postiz in the Farcaster app.'
+          'Scan the QR code with your phone, or copy the link and open it on your phone, then approve {{brand}} in the Farcaster app.',
+          {
+            brand: brandName || 'Publisher',
+            interpolation: { escapeValue: false },
+          }
         )}
       </div>
       <Button onClick={copyLink}>

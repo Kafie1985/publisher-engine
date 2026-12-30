@@ -1,9 +1,6 @@
-import { getT } from '@gitroom/react/translation/get.translation.service.backend';
-
 export const dynamic = 'force-dynamic';
 import { ReactNode } from 'react';
 import loadDynamic from 'next/dynamic';
-import { TestimonialComponent } from '@gitroom/frontend/components/auth/testimonial.component';
 import { AttributionComponent } from '@gitroom/frontend/components/auth/attribution.component';
 import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
@@ -15,13 +12,21 @@ export default async function AuthLayout({
 }: {
   children: ReactNode;
 }) {
-  const t = await getT();
   const brand = getBrandName();
 
   return (
     <MantineWrapper>
       <Toaster />
-      <div className="bg-[#0E0E0E] flex flex-1 p-[12px] gap-[12px] min-h-screen w-screen text-white">
+      {/* Publisher accents on auth primary buttons (bg-forth → gold, dark text) */}
+      <style>{`
+        .publisher-auth {
+          --color-forth: #e8a33d;
+        }
+        .publisher-auth .bg-forth {
+          color: #1d1d1b;
+        }
+      `}</style>
+      <div className="publisher-auth bg-[#0E0E0E] flex flex-1 p-[12px] gap-[12px] min-h-screen w-screen text-white">
         {/*<style>{`html, body {overflow-x: hidden;}`}</style>*/}
         <ReturnUrlComponent />
         <AttributionComponent />
@@ -31,14 +36,10 @@ export default async function AuthLayout({
             <div className="flex">{children}</div>
           </div>
         </div>
-        <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
-          <div className="text-center">
-            Over <span className="text-[42px] text-[#e8a33d]">20,000+</span>{' '}
-            Entrepreneurs use
-            <br />
-            {brand} To Grow Their Social Presence
+        <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center justify-center px-[40px]">
+          <div className="text-center max-w-[520px] leading-[1.25]">
+            {brand} — post everywhere from one place
           </div>
-          <TestimonialComponent />
         </div>
       </div>
     </MantineWrapper>
